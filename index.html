@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tools Multi Fungsi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #222;
+      --primary: #4682b4;
+      --primary-dark: #1a5276;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --primary: #60a5fa;
+        --primary-dark: #3b82f6;
+      }
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: .25rem;
+      letter-spacing: -.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 i {
+      color: var(--primary);
+      font-size: 1.1em;
+    }
+    p.sub {
+      font-size: .95rem;
+      opacity: .7;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+    }
+    select, input, button, textarea {
+      width: 100%;
+      padding: .85rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.1);
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 1rem;
+      transition: border .2s, box-shadow .2s;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(70,130,180,.25);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover {
+      background: var(--primary-dark);
+    }
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0,0,0,.1);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 1.5rem auto;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .result {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .result-item {
+      flex: 1 1 180px;
+      max-width: 220px;
+      text-align: center;
+    }
+    .result-item img, .result-item video {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 0.5rem;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: .5rem;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: .6rem 1.2rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background .3s;
+    }
+    .download-btn:hover {
+      background: var(--primary);
+    }
+    .copyright {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      text-align: center;
+    }
+    .success-message {
+      color: #22c55e;
+      text-align: center;
+      margin: 1rem 0;
+      font-weight: 600;
+    }
+    .file-upload {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .file-upload input {
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .file-upload-label {
+      display: block;
+      padding: .85rem 1rem;
+      border: 2px dashed rgba(0,0,0,0.2);
+      border-radius: var(--radius);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .file-upload-label:hover {
+      border-color: var(--primary);
+    }
+    .file-upload-label i {
+      margin-right: 8px;
+    }
+    .file-name {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      opacity: 0.7;
+      text-align: center;
+    }
+    .url-result {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .url-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .copy-btn {
+      background: var(--primary-dark);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #22c55e;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+    .notification.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <h1><i class="fas fa-tools"></i> Tools Multi Fungsi</h1>
+  <p class="sub">Alat serbaguna untuk kebutuhan anda</p>
+
+  <div class="card">
+    <select id="feature" onchange="toggleInputs()">
+      <option value="">Pilih Fitur…</option>
+      <optgroup label="File to URL">
+        <option value="file-to-url"><i class="fas fa-upload"></i> File to URL</option>
+      </optgroup>
+      
+      <optgroup label="AI Image">
+        <option value="flux"><i class="fas fa-palette"></i> Flux</option>
+        <option value="magicstudio"><i class="fas fa-hat-wizard"></i> Magic Studio</option>
+      </optgroup>
+      
+      <optgroup label="Tools Image">
+        <option value="dewatermark"><i class="fas fa-water"></i> Remove Watermark</option>
+        <option value="removebg"><i class="fas fa-object-ungroup"></i> Remove Background</option>
+        <option value="unblur"><i class="fas fa-eye"></i> Unblur Image</option>
+        <option value="remini"><i class="fas fa-wand-magic-sparkles"></i> Remini Enhance</option>
+        <option value="upscale"><i class="fas fa-expand"></i> Upscale Image</option>
+        <option value="colorize"><i class="fas fa-palette"></i> Colorize Image</option>
+        <option value="pixelate"><i class="fas fa-grid"></i> Pixelate Image</option>
+        <option value="blurface"><i class="fas fa-blur"></i> Blur Face</option>
+        <option value="blur"><i class="fas fa-blur"></i> Blur Image</option>
+      </optgroup>
+      
+      <optgroup label="AI Video">
+        <option value="chatgptvideo"><i class="fas fa-video"></i> ChatGPT Video</option>
+        <option value="sora"><i class="fas fa-film"></i> Sora AI Video</option>
+        <option value="desora"><i class="fas fa-video"></i> Describe Sora Video</option>
+      </optgroup>
+      
+      <optgroup label="Tools">
+        <option value="ssweb"><i class="fas fa-camera"></i> Screenshot Website</option>
+        <option value="spamngl"><i class="fas fa-bomb"></i> Spam NGL</option>
+        <option value="webtozip"><i class="fas fa-file-archive"></i> Web to ZIP</option>
+        <option value="emojimix"><i class="fas fa-smile"></i> Emoji Mix</option>
+        <option value="emojitogif"><i class="fas fa-gift"></i> Emoji to GIF</option>
+      </optgroup>
+      
+      <optgroup label="Maker">
+        <option value="brat"><i class="fas fa-gem"></i> Brat Maker</option>
+        <option value="bratvid"><i class="fas fa-gem"></i> BratVid Maker</option>
+        <option value="meme2"><i class="fas fa-gem"></i> Meme Pak Ustadz V2</option>
+        <option value="meme1"><i class="fas fa-gem"></i> Meme Pak Ustadz V1</option>
+        <option value="fakecall"><i class="fas fa-phone"></i> Fake Call Maker</option>
+        <option value="fakechatiphone"><i class="fas fa-comment"></i> Fake Chat iPhone</option>
+        <option value="mclogo"><i class="fas fa-crown"></i> Minecraft Logo</option>
+        <option value="polaroid"><i class="fas fa-image"></i> Foto Polaroid</option>
+        <option value="ytcomment"><i class="fab fa-youtube"></i> YouTube Comment</option>
+        <option value="ttp"><i class="fas fa-text-height"></i> Text to Picture</option>
+        <option value="memegen"><i class="fas fa-images"></i> Meme Generator</option>
+        <option value="fakestory"><i class="fas fa-history"></i> Fake Story</option>
+        <option value="fakefb"><i class="fab fa-facebook"></i> Fake Facebook</option>
+        <option value="animegirl"><i class="fas fa-user"></i> Anime Girl</option>
+        <option value="nulis"><i class="fas fa-pen"></i> Nulis Tugas</option>
+        <option value="gura"><i class="fas fa-user"></i> Gura Maker</option>
+        <option value="fakethreads"><i class="fab fa-threads"></i> Fake Threads</option>
+        <option value="carbonify"><i class="fas fa-code"></i> Carbonify Code</option>
+        <option value="mlbb"><i class="fas fa-gamepad"></i> MLBB Card</option>
+        <option value="ektp"><i class="fas fa-id-card"></i> E-KTP Maker</option>
+        <option value="ngl"><i class="fas fa-comment"></i> NGL Maker</option>
+        <option value="jarvis"><i class="fas fa-robot"></i> Jarvis </option>
+        <option value="beautiful"><i class="fas fa-sparkles"></i> Beautiful Filter</option>
+        <option value="facepalm"><i class="fas fa-hand-paper"></i> Facepalm</option>
+        <option value="circle"><i class="fas fa-circle"></i> Circle Frame</option>
+        <option value="darkness"><i class="fas fa-moon"></i> Darkness Filter</option>
+      </optgroup>
+    </select>
+
+    <div id="dynamic-inputs"></div>
+
+    <button onclick="generate()"><i class="fas fa-cogs"></i> Proses</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="copyright">
+  Tools Multi Fungsi I Created by Hanz
+  </div>
+
+  <script>
+    const apiMap = {
+      flux: 'https://api.siputzx.my.id/api/ai/flux',
+      magicstudio: 'https://api.elrayyxml.web.id/api/ai/magicstudio',
+      brat: 'https://api.fikmydomainsz.xyz/imagecreator/brat',
+      bratvid: 'https://api.fikmydomainsz.xyz/imagecreator/bratvid',
+      meme2: 'https://api.fikmydomainsz.xyz/imagecreator/pausetard',
+      meme1: 'https://api.zenzxz.my.id/maker/ustadz',
+      ssweb: 'https://api.zenzxz.my.id/tools/ssweb',
+      polaroid: 'https://api.zenzxz.my.id/maker/polaroid',
+      fakecall: 'https://api.zenzxz.my.id/maker/fakecall',
+      dewatermark: 'https://api.elrayyxml.web.id/api/tools/dewatermark',
+      removebg: 'https://api.elrayyxml.web.id/api/tools/removebg',
+      unblur: 'https://api.elrayyxml.web.id/api/tools/unblur',
+      remini: 'https://api.elrayyxml.web.id/api/tools/remini',
+      upscale: 'https://api.elrayyxml.web.id/api/tools/upscale',
+      colorize: 'https://api.zenzxz.my.id/api/tools/colorize',
+      chatgptvideo: 'https://api.elrayyxml.web.id/api/ai/chatgptvideo',
+      sora: 'https://api.elrayyxml.web.id/api/ai/sora',
+      desora: 'https://api.elrayyxml.web.id/api/ai/desora',
+      fakechatiphone: 'https://api.zenzxz.my.id/api/maker/fakechatiphone',
+      mclogo: 'https://api.xyro.site/tools/mclogo',
+      ytcomment: 'https://api.zenzxz.my.id/api/maker/ytcomment',
+      ttp: 'https://api.zenzxz.my.id/api/maker/ttp',
+      memegen: 'https://api.zenzxz.my.id/api/maker/memegen',
+      fakestory: 'https://api.zenzxz.my.id/api/maker/fakestory',
+      fakefb: 'https://api.zenzxz.my.id/api/maker/fakefb',
+      animegirl: 'https://api.zenzxz.my.id/api/maker/animegirl/image',
+      nulis: 'https://api.fikmydomainsz.xyz/imagecreator/nulis',
+      gura: 'https://api.elrayyxml.web.id/api/maker/gura',
+      fakethreads: 'https://api.elrayyxml.web.id/api/maker/fakethreads',
+      carbonify: 'https://api.zenzxz.my.id/api/maker/carbonify',
+      mlbb: 'https://zelapioffciall.koyeb.app/imagecreator/mlbb',
+      ektp: 'https://zelapioffciall.koyeb.app/imagecreator/ektp',
+      ngl: 'https://fathurweb.qzz.io/api/canvas/ngl',
+      jarvis: 'https://fathurweb.qzz.io/api/canvas/jarvis',
+      spamngl: 'https://api.elrayyxml.web.id/api/tools/spamngl',
+      webtozip: 'https://api.elrayyxml.web.id/api/tools/webtozip',
+      pixelate: 'https://fathurweb.qzz.io/api/canvas/pixelate',
+      blurface: 'https://api.elrayyxml.web.id/api/tools/blurface',
+      emojimix: 'https://api.zenzxz.my.id/api/tools/emojimix',
+      emojitogif: 'https://api.elrayyxml.web.id/api/tools/emojitogif',
+      blur: 'https://api.siputzx.my.id/api/m/blur',
+      beautiful: 'https://api.siputzx.my.id/api/m/beautiful',
+      facepalm: 'https://api.siputzx.my.id/api/m/facepalm',
+      circle: 'https://api.siputzx.my.id/api/m/circle',
+      darkness: 'https://api.siputzx.my.id/api/m/darkness'
+    };
+
+    const inputMap = {
+      'file-to-url': [
+        { 
+          type: 'file', 
+          id: 'file', 
+          placeholder: 'Pilih file (maksimal 30MB)', 
+          required: true 
+        }
+      ],
+      flux: [{ id: 'prompt', paramName: 'prompt', placeholder: 'Prompt...' }],
+      magicstudio: [{ id: 'prompt', paramName: 'prompt', placeholder: 'Prompt...', required: true }],
+      brat: [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      bratvid: [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      meme2: [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      meme1: [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      ssweb: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL website...', 
+          required: true
+        }
+      ],
+      polaroid: [
+        { 
+          id: 'img1', 
+          paramName: 'img1', 
+          placeholder: 'URL Gambar 1...', 
+          required: true
+        },
+        { 
+          id: 'img2', 
+          paramName: 'img2', 
+          placeholder: 'URL Gambar 2...', 
+          required: true
+        }
+      ],
+      fakecall: [
+        { 
+          id: 'nama', 
+          paramName: 'nama', 
+          placeholder: 'Nama...', 
+          required: true
+        },
+        { 
+          id: 'durasi', 
+          paramName: 'durasi', 
+          placeholder: 'Durasi (detik)...', 
+          required: true
+        },
+        { 
+          id: 'avatar', 
+          paramName: 'avatar', 
+          placeholder: 'URL Avatar...', 
+          required: true
+        }
+      ],
+      dewatermark: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      removebg: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      unblur: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      remini: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      upscale: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        },
+        { 
+          id: 'resolusi', 
+          paramName: 'resolusi', 
+          placeholder: 'Resolusi (1-16)...', 
+          required: true
+        }
+      ],
+      colorize: [
+        { 
+          id: 'image', 
+          paramName: 'image', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      chatgptvideo: [
+        { 
+          id: 'prompt', 
+          paramName: 'prompt', 
+          placeholder: 'Prompt video...', 
+          required: true
+        }
+      ],
+      sora: [
+        { 
+          id: 'prompt', 
+          paramName: 'prompt', 
+          placeholder: 'Prompt video...', 
+          required: true
+        }
+      ],
+      desora: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL video...', 
+          required: true
+        }
+      ],
+      fakechatiphone: [
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks chat...', 
+          required: true
+        },
+        { 
+          id: 'chatime', 
+          paramName: 'chatime', 
+          placeholder: 'Waktu chat...', 
+          required: true
+        },
+        { 
+          id: 'statusbartime', 
+          paramName: 'statusbartime', 
+          placeholder: 'Waktu status bar...', 
+          required: true
+        }
+      ],
+      mclogo: [
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks 1...', 
+          required: true
+        },
+        { 
+          id: 'text2', 
+          paramName: 'text2', 
+          placeholder: 'Teks 2...', 
+          required: false
+        },
+        { 
+          id: 'text3', 
+          paramName: 'text3', 
+          placeholder: 'Teks 3...', 
+          required: false
+        }
+      ],
+      ytcomment: [
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks komentar...', 
+          required: true
+        },
+        { 
+          id: 'avatar', 
+          paramName: 'avatar', 
+          placeholder: 'URL Avatar...', 
+          required: true
+        },
+        { 
+          id: 'username', 
+          paramName: 'username', 
+          placeholder: 'Username...', 
+          required: true
+        }
+      ],
+      ttp: [
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks...', 
+          required: true
+        }
+      ],
+      memegen: [
+        { 
+          id: 'imageUrl', 
+          paramName: 'imageUrl', 
+          placeholder: 'URL Gambar...', 
+          required: true
+        },
+        { 
+          id: 'topText', 
+          paramName: 'topText', 
+          placeholder: 'Teks Atas...', 
+          required: false
+        },
+        { 
+          id: 'bottomText', 
+          paramName: 'bottomText', 
+          placeholder: 'Teks Bawah...', 
+          required: false
+        }
+      ],
+      fakestory: [
+        { 
+          id: 'username', 
+          paramName: 'username', 
+          placeholder: 'Username...', 
+          required: true
+        },
+        { 
+          id: 'caption', 
+          paramName: 'caption', 
+          placeholder: 'Caption...', 
+          required: true
+        },
+        { 
+          id: 'ppurl', 
+          paramName: 'ppurl', 
+          placeholder: 'URL Foto Profil...', 
+          required: true
+        }
+      ],
+      fakefb: [
+        { 
+          id: 'name', 
+          paramName: 'name', 
+          placeholder: 'Nama...', 
+          required: true
+        },
+        { 
+          id: 'comment', 
+          paramName: 'comment', 
+          placeholder: 'Komentar...', 
+          required: true
+        },
+        { 
+          id: 'ppurl', 
+          paramName: 'ppurl', 
+          placeholder: 'URL Foto Profil...', 
+          required: true
+        }
+      ],
+      animegirl: [
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks...', 
+          required: true
+        }
+      ],
+      nulis: [
+        { 
+          id: 'waktu', 
+          paramName: 'waktu', 
+          placeholder: 'Waktu...', 
+          required: true
+        },
+        { 
+          id: 'hari', 
+          paramName: 'hari', 
+          placeholder: 'Hari...', 
+          required: true
+        },
+        { 
+          id: 'nama', 
+          paramName: 'nama', 
+          placeholder: 'Nama...', 
+          required: true
+        },
+        { 
+          id: 'kelas', 
+          paramName: 'kelas', 
+          placeholder: 'Kelas...', 
+          required: true
+        },
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks tugas...', 
+          required: true
+        }
+      ],
+      gura: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      fakethreads: [
+        { 
+          id: 'username', 
+          paramName: 'username', 
+          placeholder: 'Username...', 
+          required: true
+        },
+        { 
+          id: 'avatar', 
+          paramName: 'avatar', 
+          placeholder: 'URL Avatar...', 
+          required: true
+        },
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks thread...', 
+          required: true
+        },
+        { 
+          id: 'count_like', 
+          paramName: 'count_like', 
+          placeholder: 'Jumlah like...', 
+          required: true
+        }
+      ],
+      carbonify: [
+        { 
+          id: 'input', 
+          paramName: 'input', 
+          placeholder: 'Kode...', 
+          required: true
+        },
+        { 
+          id: 'title', 
+          paramName: 'title', 
+          placeholder: 'Judul...', 
+          required: false
+        }
+      ],
+      mlbb: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        },
+        { 
+          id: 'name', 
+          paramName: 'name', 
+          placeholder: 'Nama...', 
+          required: true
+        }
+      ],
+      ektp: [
+        { 
+          id: 'provinsi', 
+          paramName: 'provinsi', 
+          placeholder: 'Provinsi...', 
+          required: true
+        },
+        { 
+          id: 'kota', 
+          paramName: 'kota', 
+          placeholder: 'Kota...', 
+          required: true
+        },
+        { 
+          id: 'nik', 
+          paramName: 'nik', 
+          placeholder: 'NIK...', 
+          required: true
+        },
+        { 
+          id: 'nama', 
+          paramName: 'nama', 
+          placeholder: 'Nama...', 
+          required: true
+        },
+        { 
+          id: 'ttl', 
+          paramName: 'ttl', 
+          placeholder: 'Tempat/Tanggal Lahir...', 
+          required: true
+        },
+        { 
+          id: 'jenis_kelamin', 
+          paramName: 'jenis_kelamin', 
+          placeholder: 'Jenis Kelamin...', 
+          required: true
+        },
+        { 
+          id: 'golongan_darah', 
+          paramName: 'golongan_darah', 
+          placeholder: 'Golongan Darah...', 
+          required: true
+        },
+        { 
+          id: 'alamat', 
+          paramName: 'alamat', 
+          placeholder: 'Alamat...', 
+          required: true
+        },
+        { 
+          id: 'rt_rw', 
+          paramName: 'rt_rw', 
+          placeholder: 'RT/RW...', 
+          required: true
+        },
+        { 
+          id: 'kel_desa', 
+          paramName: 'kel_desa', 
+          placeholder: 'Kelurahan/Desa...', 
+          required: true
+        },
+        { 
+          id: 'kecamatan', 
+          paramName: 'kecamatan', 
+          placeholder: 'Kecamatan...', 
+          required: true
+        },
+        { 
+          id: 'agama', 
+          paramName: 'agama', 
+          placeholder: 'Agama...', 
+          required: true
+        },
+        { 
+          id: 'status', 
+          paramName: 'status', 
+          placeholder: 'Status...', 
+          required: true
+        },
+        { 
+          id: 'pekerjaan', 
+          paramName: 'pekerjaan', 
+          placeholder: 'Pekerjaan...', 
+          required: true
+        },
+        { 
+          id: 'kewarganegaraan', 
+          paramName: 'kewarganegaraan', 
+          placeholder: 'Kewarganegaraan...', 
+          required: true
+        },
+        { 
+          id: 'masa_berlaku', 
+          paramName: 'masa_berlaku', 
+          placeholder: 'Masa Berlaku...', 
+          required: true
+        },
+        { 
+          id: 'terbuat', 
+          paramName: 'terbuat', 
+          placeholder: 'Terbuat...', 
+          required: true
+        },
+        { 
+          id: 'pas_photo', 
+          paramName: 'pas_photo', 
+          placeholder: 'URL Foto...', 
+          required: true
+        }
+      ],
+      ngl: [
+        { 
+          id: 'title', 
+          paramName: 'title', 
+          placeholder: 'Judul...', 
+          required: true
+        },
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks...', 
+          required: true
+        }
+      ],
+      jarvis: [
+        { 
+          id: 'text', 
+          paramName: 'text', 
+          placeholder: 'Teks...', 
+          required: true
+        }
+      ],
+      spamngl: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL NGL...', 
+          required: true
+        },
+        { 
+          id: 'jumlah', 
+          paramName: 'jumlah', 
+          placeholder: 'Jumlah spam...', 
+          required: true
+        },
+        { 
+          id: 'pesan', 
+          paramName: 'pesan', 
+          placeholder: 'Pesan...', 
+          required: true
+        }
+      ],
+      webtozip: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL website...', 
+          required: true
+        }
+      ],
+      pixelate: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      blurface: [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      emojimix: [
+        { 
+          id: 'emoji1', 
+          paramName: 'emoji1', 
+          placeholder: 'Emoji 1...', 
+          required: true
+        },
+        { 
+          id: 'emoji2', 
+          paramName: 'emoji2', 
+          placeholder: 'Emoji 2...', 
+          required: true
+        }
+      ],
+      emojitogif: [
+        { 
+          id: 'emoji', 
+          paramName: 'emoji', 
+          placeholder: 'Emoji...', 
+          required: true
+        }
+      ],
+      blur: [
+        { 
+          id: 'image', 
+          paramName: 'image', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      beautiful: [
+        { 
+          id: 'image', 
+          paramName: 'image', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      facepalm: [
+        { 
+          id: 'image', 
+          paramName: 'image', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      circle: [
+        { 
+          id: 'image', 
+          paramName: 'image', 
+          placeholder: 'URL gambar...', 
+          required: true
+        }
+      ],
+      darkness: [
+        { 
+          id: 'image', 
+          paramName: 'image', 
+          placeholder: 'URL gambar...', 
+          required: true
+        },
+        { 
+          id: 'amount', 
+          paramName: 'amount', 
+          placeholder: 'Amount...', 
+          required: true
+        }
+      ]
+    };
+
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.classList.add('show');
+      }, 100);
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 2000);
+    }
+
+    function toggleInputs() {
+      const feature = document.getElementById('feature').value;
+      const container = document.getElementById('dynamic-inputs');
+      const resultDiv = document.getElementById('result');
+      
+      container.innerHTML = '';
+      resultDiv.innerHTML = '';
+      
+      if (!feature) {
+        return;
+      }
+      
+      const rules = inputMap[feature];
+      if (!rules) {
+        const inp = document.createElement('input');
+        inp.type = 'text'; inp.id = 'prompt'; inp.placeholder = 'Masukkan input';
+        container.appendChild(inp); 
+        return;
+      }
+      
+      rules.forEach(rule => {
+        if (rule.type === 'textarea') {
+          const ta = document.createElement('textarea');
+          ta.id = rule.id;
+          ta.placeholder = rule.placeholder;
+          container.appendChild(ta);
+        } else if (rule.type === 'select') {
+          const s = document.createElement('select'); s.id = rule.id;
+          rule.options.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; s.appendChild(opt); });
+          container.appendChild(s);
+        } else if (rule.type === 'file') {
+          const fileContainer = document.createElement('div');
+          fileContainer.className = 'file-upload';
+          
+          const label = document.createElement('label');
+          label.className = 'file-upload-label';
+          label.innerHTML = `<i class="fas fa-upload"></i> ${rule.placeholder}`;
+          
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.id = rule.id;
+          input.accept = rule.accept || '*/*';
+          input.addEventListener('change', function(e) {
+            const fileNameDisplay = document.getElementById('file-name-display');
+            if (this.files[0]) {
+              fileNameDisplay.textContent = this.files[0].name;
+            } else {
+              fileNameDisplay.textContent = 'Belum ada file dipilih';
+            }
+          });
+          
+          const fileNameDisplay = document.createElement('div');
+          fileNameDisplay.className = 'file-name';
+          fileNameDisplay.id = 'file-name-display';
+          fileNameDisplay.textContent = 'Belum ada file dipilih';
+          
+          fileContainer.appendChild(label);
+          fileContainer.appendChild(input);
+          fileContainer.appendChild(fileNameDisplay);
+          container.appendChild(fileContainer);
+        } else {
+          const i = document.createElement('input');
+          i.type = 'text'; i.id = rule.id; i.placeholder = rule.placeholder;
+          container.appendChild(i);
+        }
+      });
+    }
+
+    function validateInputs(feature, params) {
+      const rules = inputMap[feature];
+      if (!rules) return !!(params.prompt && params.prompt.trim());
+      
+      for (const r of rules) {
+        const v = params[r.id];
+        if (r.required && (!v || !v.trim())) { 
+          alert(`Input '${r.placeholder}' tidak boleh kosong!`); 
+          return false; 
+        }
+        if (r.pattern && !r.pattern.test(v)) { 
+          alert(r.patternError || `Input '${r.placeholder}' tidak valid!`); 
+          return false; 
+        }
+      }
+      return true;
+    }
+
+    function createDownload(url, filename = 'download_' + Date.now()) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function upload(f) {
+      const fd = new FormData(); 
+      fd.append('files', f, f.name);
+      const r = await fetch('https://cdn.yupra.my.id/upload', {
+        method: 'POST', 
+        body: fd, 
+        headers: {'User-Agent': 'Mozilla/5.0'}
+      });
+      const j = await r.json(); 
+      if (j.success && j.files?.[0]) return 'https://cdn.yupra.my.id' + j.files[0].url; 
+      throw new Error('Upload gagal');
+    }
+
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showNotification('URL berhasil disalin!');
+      }).catch(() => {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showNotification('URL berhasil disalin!');
+      });
+    }
+
+    async function generate() {
+      const feature = document.getElementById('feature').value;
+      const resultDiv = document.getElementById('result');
+      const btn = document.querySelector('button');
+      
+      if (!feature) { 
+        alert('Pilih fitur dulu!'); 
+        return; 
+      }
+
+      if (feature === 'file-to-url') {
+        const fileInput = document.getElementById('file');
+        if (!fileInput.files[0]) {
+          alert('Pilih file terlebih dahulu!');
+          return;
+        }
+
+        const file = fileInput.files[0];
+        if (file.size > 30 * 1024 * 1024) {
+          alert('File terlalu besar! Maksimal 30MB');
+          return;
+        }
+
+        resultDiv.innerHTML = '<div class="loader"></div><p>Uploading file...</p>';
+        btn.disabled = true;
+
+        try {
+          const url = await upload(file);
+          resultDiv.innerHTML = `
+            <div class="success-message"><i class="fas fa-check-circle"></i> Upload berhasil!</div>
+            <div class="url-result">
+              <input type="text" class="url-input" value="${url}" readonly>
+              <button class="copy-btn" onclick="copyToClipboard('${url}')">
+                <i class="fas fa-copy"></i> Salin URL
+              </button>
+            </div>
+          `;
+        } catch (err) {
+          console.error(err);
+          resultDiv.innerHTML = `<p style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> Error: ${err.message}</p>`;
+        } finally {
+          btn.disabled = false;
+        }
+        return;
+      }
+      
+      let params = {};
+      const inputs = document.querySelectorAll('#dynamic-inputs input, #dynamic-inputs select, #dynamic-inputs textarea');
+      
+      inputs.forEach(el => {
+        if (el.type !== 'file') {
+          params[el.id] = el.value;
+        }
+      });
+      
+      if (!validateInputs(feature, params)) return;
+      
+      let url = apiMap[feature];
+      
+      url += '?' + new URLSearchParams(Object.entries(params)).toString();
+      
+      resultDiv.innerHTML = '<div class="loader"></div><p>Loading...</p>';
+      btn.disabled = true;
+      
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+        
+        const ct = res.headers.get('Content-Type') || '';
+        let content = '';
+        
+        if (ct.startsWith('image/') || ct.startsWith('video/')) {
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const extension = ct.includes('jpeg') ? 'jpg' : 
+                           ct.includes('png') ? 'png' : 
+                           ct.includes('gif') ? 'gif' : 
+                           ct.includes('mp4') ? 'mp4' : 
+                           ct.includes('webm') ? 'webm' : 'file';
+          
+          content = '<div class="success-message"><i class="fas fa-check-circle"></i> Berhasil dibuat!</div>';
+          
+          if (ct.startsWith('image/')) {
+            content += `
+              <div class="result-item">
+                <img src="${blobUrl}" alt="Preview">
+                <a class="download-btn" href="#" onclick="createDownload('${blobUrl}', 'hasil_${Date.now()}.${extension}');return false;">
+                  <i class="fas fa-download"></i> Download Gambar
+                </a>
+              </div>
+            `;
+          } else if (ct.startsWith('video/')) {
+            content += `
+              <div class="result-item">
+                <video src="${blobUrl}" controls autoplay loop muted></video>
+                <a class="download-btn" href="#" onclick="createDownload('${blobUrl}', 'hasil_${Date.now()}.${extension}');return false;">
+                  <i class="fas fa-download"></i> Download Video
+                </a>
+              </div>
+            `;
+          }
+        }
+        else if (ct.startsWith('application/json')) {
+          const d = await res.json();
+          
+          if (d.result) {
+            if (feature === 'spamngl') {
+              content = `
+                <div class="success-message"><i class="fas fa-check-circle"></i> ${d.result}</div>
+              `;
+            } else if (feature === 'webtozip' && d.downloadUrl) {
+              content = `
+                <div class="success-message"><i class="fas fa-check-circle"></i> Berhasil dibuat!</div>
+                <div class="result-item">
+                  <a class="download-btn" href="${d.downloadUrl}" download="website_${Date.now()}.zip">
+                    <i class="fas fa-download"></i> Download ZIP
+                  </a>
+                </div>
+              `;
+            } else {
+              content = `
+                <div class="success-message"><i class="fas fa-check-circle"></i> Berhasil dibuat!</div>
+                <div class="result-item">
+                  <img src="${d.result}" alt="Preview">
+                  <a class="download-btn" href="${d.result}" download="hasil_${Date.now()}.jpg">
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                </div>
+              `;
+            }
+          } else {
+            content = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+          }
+        }
+        else {
+          content = await res.text();
+          content = `<pre>${content}</pre>`;
+        }
+        
+        resultDiv.innerHTML = content;
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerHTML = `<p style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> Error: ${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
